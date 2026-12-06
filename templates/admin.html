@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SOKIN</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo-nusaputra.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+
+    <!-- Topbar -->
+    <header class="topbar">
+        <div class="topbar__in">
+            <a href="{{ url_for('index') }}" class="brand">
+                <img src="{{ url_for('static', filename='img/logo-nusaputra.png') }}" alt="Logo">
+                <span>
+                    <strong>SPK Konsentrasi</strong>
+                    <small>Admin Panel</small>
+                </span>
+            </a>
+            <div class="nav-links">
+                <span style="font-size: 0.9rem; margin-right: 1rem;">Halo, <strong>{{ user_name }}</strong></span>
+                <a href="{{ url_for('index') }}" class="btn btn--outline">Beranda</a>
+                <a href="{{ url_for('logout') }}" class="btn btn--outline" style="border-color: #ffcccc; color: #cc0000;">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash flash--{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="page-header">
+            <h1>Dashboard Admin</h1>
+            <p>Kelola bobot kriteria dan pantau hasil rekomendasi mahasiswa.</p>
+        </div>
+
+        <!-- 1. Statistik -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Pengguna</h3>
+                <div class="value">{{ total_users }}</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Kuesioner Diisi</h3>
+                <div class="value">{{ total_assessments }}</div>
+            </div>
+            <div class="stat-card">
+                <h3>Konsentrasi Terpopuler</h3>
+                <div class="value highlight">{{ terpopuler }}</div>
+            </div>
+        </div>
+
+        <!-- Layout 2 Kolom -->
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+            
+            <!-- 2. Form Kelola Bobot AHP -->
+            <div class="panel">
+                <h2 style="font-size: 1.2rem; margin-bottom: 1.5rem;">Kelola Bobot AHP</h2>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                    Pastikan total bobot = <strong>1.00</strong> (100%).
+                </p>
+
+                <form method="POST" action="{{ url_for('admin') }}">
+                    <div class="form-group">
+                        <label>Minat</label>
+                        <input type="number" step="0.01" name="minat" value="{{ weights['MINAT'] }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Ketertarikan Teknologi</label>
+                        <input type="number" step="0.01" name="teknologi" value="{{ weights['KETERTARIKAN TEKNOLOGI'] }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Pengalaman / Project</label>
+                        <input type="number" step="0.01" name="proyek" value="{{ weights['PENGALAMAN / PROJECT'] }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Orientasi Karier</label>
+                        <input type="number" step="0.01" name="karir" value="{{ weights['ORIENTASI KARIER'] }}" required>
+                    </div>
+                    <button type="submit" class="btn btn--pink" style="width: 100%;">Simpan Bobot</button>
+                </form>
+            </div>
+
+            <!-- 3. Tabel Hasil Tes -->
+            <div class="panel">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h2 style="font-size: 1.2rem;">Semua Hasil Tes</h2>
+                    <a href="{{ url_for('download_excel') }}" class="btn btn--outline" style="font-size: 0.8rem;">Unduh Excel</a>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Mahasiswa</th>
+                                <th>Hasil Konsentrasi</th>
+                                <th>Tanggal</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for a in assessments %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>
+                                    <strong>{{ a.user.name }}</strong><br>
+                                    <small style="color: var(--text-muted);">{{ a.user.email }}</small>
+                                </td>
+                                <td><span style="background: #E8F5E9; color: #2E7D32; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">{{ a.recommended_alternative }}</span></td>
+                                <td>{{ a.created_at|wib('%d/%m/%Y') }}</td>
+                                <td><a href="{{ url_for('receipt', assessment_id=a.id, kembali='admin') }}" style="color: var(--pink); font-weight: 600; text-decoration: none;">Lihat</a></td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: var(--text-muted);">Belum ada data hasil tes.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,234 @@
+/* =====================================================
+   Kwitansi HASIL TES — mengikuti desain contoh
+   (TANDA TERIMA PEMBAYARAN): latar navy, kartu putih,
+   judul besar, tabel berkepala gelap.
+   ===================================================== */
+:root {
+    --navy: #0A1A2F;
+    --ink: #0A1A2F;
+    --muted: #5A6472;
+    --line: #C9CED6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--navy);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+/* Toolbar (tidak ikut tercetak) */
+.toolbar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px 16px 4px;
+    flex-wrap: wrap;
+}
+
+.tool-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1.5px solid #fff;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.tool-btn:hover { background: rgba(255, 255, 255, .12); }
+
+.tool-btn--primary {
+    background: #F189C0;
+    border-color: #F189C0;
+    color: #000;
+}
+
+.tool-btn--primary:hover { background: #ec78b4; }
+
+/* Halaman kwitansi */
+.receipt-page {
+    padding: 28px 40px 60px;
+}
+
+.receipt {
+    position: relative;
+    max-width: 880px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 14px;
+    padding: 56px 60px 48px;
+}
+
+/* Dekorasi navy yang menjorok dari tepi kartu */
+.deco { position: absolute; background: var(--navy); }
+
+.deco--tl {
+    top: -26px;
+    left: -26px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+}
+
+.deco--top1 { top: -14px; left: 38%; width: 18px; height: 34px; border-radius: 9px; }
+.deco--top2 { top: -14px; left: 44%; width: 18px; height: 34px; border-radius: 9px; }
+.deco--left { left: -16px; top: 38%; width: 34px; height: 64px; border-radius: 8px; }
+.deco--right1 { right: -16px; top: 28%; width: 34px; height: 18px; border-radius: 9px; }
+.deco--right2 { right: -16px; top: 36%; width: 34px; height: 18px; border-radius: 9px; }
+.deco--bottom { bottom: -16px; left: 50%; margin-left: -40px; width: 80px; height: 32px; border-radius: 8px; }
+
+/* Kepala: judul + keterangan */
+.receipt__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 44px;
+}
+
+.receipt__title {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.receipt__title h1 {
+    margin: 0;
+    font-size: clamp(44px, 7vw, 66px);
+    font-weight: 900;
+    line-height: .95;
+    letter-spacing: -.02em;
+}
+
+.receipt__star {
+    width: 62px;
+    height: 62px;
+    flex: none;
+    margin-top: 6px;
+}
+
+.receipt__meta { text-align: right; }
+
+.receipt__meta p {
+    margin: 0;
+    font-size: 11px;
+    color: #333;
+    line-height: 1.6;
+}
+
+.receipt__meta .receipt__date {
+    margin-top: 16px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    color: var(--ink);
+}
+
+/* Baris "Telah Diterima Dari" + field */
+.receipt__from {
+    margin: 0 0 26px;
+    font-size: 15px;
+}
+
+.receipt__fields { margin: 0 0 8px; }
+
+.receipt__fields .field {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 18px 110px;
+}
+
+.receipt__fields dt {
+    flex: 0 0 160px;
+    font-size: 14px;
+}
+
+.receipt__fields dd {
+    flex: 1;
+    margin: 0;
+    font-size: 14px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 3px;
+}
+
+/* Tabel hasil */
+.receipt__section {
+    margin: 30px 0 14px;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.receipt__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.receipt__table th,
+.receipt__table td {
+    padding: 12px 16px;
+    text-align: left;
+}
+
+.receipt__table thead th {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 800;
+}
+
+.receipt__table tbody td {
+    border: 1px solid var(--line);
+    height: 46px;
+}
+
+.receipt__table .col-no { width: 70px; text-align: center; }
+.receipt__table .col-hasil { width: 230px; text-align: center; }
+
+.receipt__table .receipt__total td {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 800;
+    border-color: var(--navy);
+}
+
+/* Catatan */
+.receipt__note {
+    max-width: 320px;
+    margin: 36px auto 0;
+    text-align: center;
+    font-size: 12px;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Responsif */
+@media (max-width: 640px) {
+    .receipt-page { padding: 18px 14px 44px; }
+    .receipt { padding: 36px 22px 32px; }
+    .receipt__head { flex-direction: column; margin-bottom: 30px; }
+    .receipt__meta { text-align: left; }
+    .receipt__fields .field { margin-left: 0; }
+    .receipt__fields dt { flex-basis: 120px; }
+    .receipt__table .col-hasil { width: 150px; }
+    .deco--tl { width: 70px; height: 70px; top: -18px; left: -18px; }
+}
+
+/* Cetak */
+@media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .receipt-page { padding: 0; }
+    .receipt { max-width: none; box-shadow: none; }
+    @page { size: A4; margin: 10mm; }
+}

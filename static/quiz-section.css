@@ -1,0 +1,370 @@
+/* =====================================================
+   Kartu kuesioner di halaman utama (index.html, #kuesioner)
+   Desain dipindah dari quiz.html / quiz.css (dulu halaman
+   terpisah) dan dibuat scoped di bawah #kuesioner supaya
+   tidak mengubah tampilan landing lainnya.
+   Palet tetap sama: Pink #F189C0 | Hijau #01612D.
+   Ditambah animasi flip kartu saat pindah pertanyaan.
+   ===================================================== */
+
+#kuesioner .quiz-shell {
+    --qz-pink: #F189C0;
+    --qz-green: #01612D;
+    --qz-green-dark: #014A22;
+    --qz-pink-tint: #FDF0F7;
+    --qz-pink-line: #F8CDE3;
+    --qz-muted: #777078;
+    position: relative;
+    width: min(100%, 570px);
+    min-height: 440px;
+    margin-inline: auto;
+    perspective: 1200px;
+    animation: shellEnter .5s ease both;
+}
+
+@keyframes shellEnter {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Kartu kedua di belakang, miring seperti contoh desain */
+#kuesioner .card-shadow {
+    position: absolute;
+    inset: 12px 0 0;
+    border-radius: 27px;
+    background: #fff;
+    box-shadow: 0 15px 38px rgba(1, 97, 45, .06);
+}
+
+#kuesioner .card-shadow--back {
+    transform: rotate(3.1deg) translate(9px, 1px);
+    opacity: .72;
+}
+
+#kuesioner .quiz-card {
+    position: relative;
+    min-height: 430px;
+    padding: 31px 34px 27px;
+    border: 1px solid rgba(1, 97, 45, .07);
+    border-radius: 27px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(1, 97, 45, .10);
+    transform-origin: 50% 60%;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    overflow: hidden;
+    /* Flip: kartu memutar ke samping sambil memudar, isi diganti
+       di tengah putaran, lalu kartu memutar kembali. */
+    transition: transform .38s cubic-bezier(.3, .7, .3, 1),
+                opacity .38s ease;
+    will-change: transform;
+}
+
+#kuesioner .quiz-card.flip-out-next {
+    transform: perspective(1100px) rotateY(-68deg) translateX(30px) scale(.97);
+    opacity: 0;
+}
+
+#kuesioner .quiz-card.flip-out-back {
+    transform: perspective(1100px) rotateY(68deg) translateX(-30px) scale(.97);
+    opacity: 0;
+}
+
+/* PROGRESS BAR */
+#kuesioner .quiz-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+#kuesioner .progress-track {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 7px;
+}
+
+#kuesioner .progress-step {
+    height: 4px;
+    border-radius: 8px;
+    background: #e8e5e7;
+    transition: background .25s, transform .25s;
+}
+
+#kuesioner .progress-step.active,
+#kuesioner .progress-step.done {
+    background: var(--qz-pink);
+}
+
+#kuesioner .progress-step.active {
+    transform: scaleY(1.45);
+}
+
+/* TOMBOL CLOSE (ulangi dari awal) */
+#kuesioner .close-btn {
+    width: 25px;
+    height: 25px;
+    border: 0;
+    border-radius: 50%;
+    color: #fff;
+    background: #b9b3b8;
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+#kuesioner .close-btn:hover {
+    background: var(--qz-green);
+    transform: rotate(90deg);
+}
+
+/* INFORMASI PERTANYAAN */
+#kuesioner .question-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 13px;
+}
+
+#kuesioner .question-meta span {
+    color: var(--qz-green);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+#kuesioner .question-meta span:last-child {
+    color: #a49ba2;
+}
+
+#kuesioner #questionText {
+    min-height: 70px;
+    margin: 0 0 20px;
+    color: #303036;
+    font-size: clamp(19px, 3vw, 23px);
+    line-height: 1.4;
+    font-weight: 650;
+}
+
+#kuesioner .question-hint {
+    margin: 0 0 12px;
+    color: #aaa3a9;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+
+/* PILIHAN JAWABAN */
+#kuesioner .answer-list {
+    display: grid;
+    gap: 9px;
+}
+
+#kuesioner .answer-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 43px;
+    padding: 9px 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: #49434a;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, transform .2s;
+}
+
+#kuesioner .answer-option:hover {
+    background: #fbf5f8;
+    transform: translateX(3px);
+}
+
+#kuesioner .answer-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* RADIO BUTTON */
+#kuesioner .custom-radio {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    border: 1.7px solid #8e888e;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+#kuesioner .custom-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    transform: scale(0);
+    transition: transform .15s;
+}
+
+/* RADIO SAAT DIPILIH */
+#kuesioner .answer-option:has(input:checked) {
+    border-color: var(--qz-pink-line);
+    background: var(--qz-pink-tint);
+    color: var(--qz-green);
+    font-weight: 700;
+}
+
+#kuesioner .answer-option input:checked + .custom-radio {
+    border-color: var(--qz-green);
+    background: var(--qz-green);
+}
+
+#kuesioner .answer-option input:checked + .custom-radio::after {
+    transform: scale(1);
+}
+
+#kuesioner .answer-option input:focus-visible + .custom-radio {
+    outline: 3px solid rgba(241, 137, 192, .28);
+    outline-offset: 3px;
+}
+
+/* VALIDASI */
+#kuesioner .validation-message {
+    min-height: 18px;
+    margin-top: 7px;
+    color: #bd245d;
+    font-size: 11px;
+}
+
+/* PESAN FLASH (mis. jawaban gagal diproses) */
+#kuesioner .quiz-flash {
+    margin-bottom: 16px;
+}
+
+#kuesioner .quiz-flash .flash {
+    margin: 0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: .9rem;
+}
+
+#kuesioner .quiz-flash .flash--success {
+    background: #e7f4ec;
+    color: var(--qz-green);
+    border: 1px solid #bfe0cb;
+}
+
+#kuesioner .quiz-flash .flash--error {
+    background: #fdeef3;
+    color: #bd245d;
+    border: 1px solid var(--qz-pink-line);
+}
+
+/* TOMBOL NAVIGASI */
+#kuesioner .quiz-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 17px;
+    margin-top: 11px;
+}
+
+#kuesioner .back-btn,
+#kuesioner .next-btn {
+    border: 0;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#kuesioner .back-btn {
+    padding: 12px 16px;
+    color: #69616a;
+    background: transparent;
+}
+
+#kuesioner .back-btn:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+#kuesioner .next-btn {
+    min-width: 91px;
+    padding: 12px 19px;
+    border-radius: 11px;
+    color: #fff;
+    background: var(--qz-green);
+    box-shadow: 0 7px 16px rgba(241, 137, 192, .22);
+    transition: background .2s, transform .2s, box-shadow .2s;
+}
+
+#kuesioner .next-btn:hover:not(:disabled) {
+    background: var(--qz-green-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(1, 97, 45, .18);
+}
+
+#kuesioner .next-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#kuesioner .next-btn span {
+    margin-left: 7px;
+}
+
+/* FOOTNOTE */
+#kuesioner .quiz-footnote {
+    max-width: 570px;
+    margin: 20px auto 0;
+    color: #a29aa1;
+    font-size: 10px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 600px) {
+    #kuesioner .quiz-shell {
+        min-height: 470px;
+    }
+
+    #kuesioner .quiz-card {
+        min-height: 460px;
+        padding: 25px 21px 22px;
+        border-radius: 22px;
+    }
+
+    #kuesioner .quiz-top {
+        margin-bottom: 29px;
+        gap: 10px;
+    }
+
+    #kuesioner .progress-track {
+        gap: 4px;
+    }
+
+    #kuesioner .answer-list {
+        gap: 6px;
+    }
+}
+
+/* AKSESIBILITAS ANIMASI */
+@media (prefers-reduced-motion: reduce) {
+    #kuesioner .quiz-shell {
+        animation: none;
+    }
+
+    #kuesioner .quiz-card,
+    #kuesioner .quiz-card.flip-out-next,
+    #kuesioner .quiz-card.flip-out-back {
+        transition: none;
+        transform: none;
+        opacity: 1;
+    }
+}
+

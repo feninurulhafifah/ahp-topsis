@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPK Konsentrasi Keahlian</title>
+    <meta name="description" content="Sistem Pendukung Keputusan pemilihan konsentrasi keahlian mahasiswa Teknik Informatika Universitas Nusa Putra menggunakan metode AHP-TOPSIS.">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo-nusaputra.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='footer.css') }}">
+       <link rel="stylesheet" href="{{ url_for('static', filename='quiz-section.css') }}">
+</head>
+<body>
+
+    <!-- ============ NAVBAR ============ -->
+    <header class="nav" id="top">
+        <div class="container nav__inner">
+            <a href="#top" class="brand" aria-label="Beranda">
+                <img src="{{ url_for('static', filename='img/logo-nusaputra.png') }}" alt="Logo Universitas Nusa Putra" class="brand__logo">
+                <span class="brand__text">
+                    <strong>SPK Konsentrasi</strong>
+                    <small>Universitas Nusa Putra</small>
+                </span>
+            </a>
+
+            <button class="nav__toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navMenu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav__menu" id="navMenu">
+                <!-- <a href="#latar">Latar Belakang</a> -->
+                 <a href="#top">Beranda</a>
+                <a href="#fitur">Fitur</a>
+                <a href="#cara-kerja">Cara Kerja</a>
+                <!-- <a href="#konsentrasi">Konsentrasi</a> -->
+                <!-- <a href="#metode">Metode</a> -->
+                {% if session.get('is_admin') %}
+                <a href="{{ url_for('admin') }}">Admin</a>
+                {% endif %}
+                <a href="{{ url_for('login') }}" class="btn btn--pink btn--sm">Masuk</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ============ HERO ============ -->
+        <section class="hero">
+            <div class="container hero__grid">
+                <div class="hero__text reveal">
+                    <!-- <span class="eyebrow">Study Completion Program · Riset II</span> -->
+                    <h1>Pilih Konsentrasi Keahlian dengan <span class="hl">Data</span>, Bukan Sekadar Tebakan.</h1>
+                    <p class="lead">
+                        Sistem Pendukung Keputusan berbasis website yang membantu mahasiswa Teknik Informatika
+                        Universitas Nusa Putra menemukan konsentrasi paling sesuai dengan minat, teknologi,
+                        pengalaman, dan orientasi kariernya, dihitung dengan metode <strong>AHP-TOPSIS</strong>.
+                    </p>
+                    <div class="hero__cta">
+                        <a href="#kuesioner" class="btn btn--pink">Mulai Sekarang</a>
+                        <a href="#cara-kerja" class="btn btn--ghost">Lihat Cara Kerja</a>
+                    </div>
+                    <!-- <ul class="chips" aria-label="Pilihan konsentrasi">
+                        <li>Artificial Intelligence</li>
+                        <li>Software Development</li>
+                        <li>Computer Network</li>
+                    </ul> -->
+                </div>
+
+                <div class="hero__image">
+                    <img src="{{ url_for('static', filename='img/hero-1.png') }}" alt="Ilustrasi komputer dan teknologi">
+                </div>
+
+                <!-- Kartu ilustrasi hasil -->
+                <!-- <div class="hero__visual reveal" aria-hidden="true">
+                    <div class="result-card">
+                        <div class="result-card__head">
+                            <span>Hasil Rekomendasi</span>
+                            <em>Ilustrasi</em>
+                        </div>
+                        <div class="rank">
+                            <div class="rank__row rank__row--top">
+                                <span class="rank__no">1</span>
+                                <div class="rank__info">
+                                    <div class="rank__label"><b>Software Development</b><span>0,72</span></div>
+                                    <div class="bar"><i data-w="72"></i></div>
+                                </div>
+                            </div>
+                            <div class="rank__row">
+                                <span class="rank__no">2</span>
+                                <div class="rank__info">
+                                    <div class="rank__label"><b>Artificial Intelligence</b><span>0,58</span></div>
+                                    <div class="bar"><i data-w="58"></i></div>
+                                </div>
+                            </div>
+                            <div class="rank__row">
+                                <span class="rank__no">3</span>
+                                <div class="rank__info">
+                                    <div class="rank__label"><b>Computer Network</b><span>0,31</span></div>
+                                    <div class="bar"><i data-w="31"></i></div>
+                                </div>
+                            </div>
+                        </div> -->
+                        <!-- <p class="result-card__note">Nilai kedekatan relatif (C<sub>i</sub>) terhadap solusi ideal.</p> -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ STATS ============ -->
+        <!-- <section class="stats">
+            <div class="container stats__grid">
+                <div class="stat reveal"><strong>68%</strong><span>mahasiswa bingung menentukan konsentrasi<sup>*</sup></span></div>
+                <div class="stat reveal"><strong>3</strong><span>pilihan konsentrasi keahlian</span></div>
+                <div class="stat reveal"><strong>4</strong><span>kriteria penilaian berbobot</span></div>
+                <div class="stat reveal"><strong>0,02</strong><span>Consistency Ratio AHP (valid, &lt; 0,1)</span></div>
+            </div>
+            <p class="container stats__note">* Survei pendahuluan Kusuma et al. (2025) pada mahasiswa program studi.</p>
+        </section> -->
+
+        <!-- ============ LATAR BELAKANG ============ -->
+        <!-- <section class="section" id="latar">
+            <div class="container">
+                <div class="section__head reveal">
+                    <span class="eyebrow eyebrow--green">MENGAPA PENTING?</span>
+                    <h2>Keputusan Penting yang Sering Diambil Tanpa Dasar yang Kuat</h2>
+                    <p>Konsentrasi menentukan arah belajar, topik skripsi, hingga prospek karier. Namun di banyak kasus, pilihan masih bertumpu pada preferensi subjektif.</p>
+                </div>
+
+                <div class="cards cards--3">
+                    <article class="card reveal">
+                        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg></div>
+                        <h3>Mudah Terpengaruh Faktor Luar</h3>
+                        <p>Saran teman, senior, atau keluarga belum tentu selaras dengan potensi dan minat sebenarnya dari mahasiswa.</p>
+                    </article>
+                    <article class="card reveal">
+                        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM8 20h8M12 16v4"/></svg></div>
+                        <h3>Belum Berbasis Potensi Akademik</h3>
+                        <p>Pemilihan jalur pada Study Completion Program (SCP) belum didasarkan pada penilaian potensi masing-masing mahasiswa.</p>
+                    </article>
+                    <article class="card reveal">
+                        <div class="icon"><svg viewBox="0 0 24 24"><path d="M5 19V9M12 19V5M19 19v-7"/></svg></div>
+                        <h3>Perlu Pendekatan Sistematis</h3>
+                        <p>Metode multikriteria AHP-TOPSIS mengubah penilaian kualitatif menjadi rekomendasi yang objektif dan dapat dijelaskan.</p>
+                    </article>
+                </div>
+            </div>
+        </section> -->
+
+        <!-- ============ FITUR ============ -->
+        <section class="section section--tint" id="fitur">
+            <div class="container">
+                <div class="section__head reveal">
+                    <span class="eyebrow eyebrow--green">Fitur Utama</span>
+                    <h2>Sistem Pendukung Keputusan Terintegrasi</h2>
+                    <p>Platform pendukung keputusan yang membantu mahasiswa menemukan konsentrasi keahlian berdasarkan potensi, minat, dan analisis terukur menggunakan metode AHP-TOPSIS.</p>
+                </div>
+
+                <div class="cards cards--3">
+                    <article class="card card--feature reveal">
+                        <div class="icon"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v14H5V6h3zM9 12l2 2 4-4"/></svg></div>
+                        <h3>Evaluasi Potensi Mahasiswa</h3>
+                        <p>Mahasiswa mengisi penilaian berdasarkan minat, ketertarikan teknologi, pengalaman proyek, dan orientasi karier sebagai dasar analisis rekomendasi.</p>
+                    </article>
+                    <article class="card card--feature reveal">
+                        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div>
+                        <h3>Analisis dan Rekomendasi</h3>
+                        <p>Sistem mengolah bobot kriteria menggunakan AHP dan menentukan prioritas konsentrasi keahlian melalui perhitungan TOPSIS.</p>
+                    </article>
+                    <article class="card card--feature reveal">
+                        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg></div>
+                        <h3>Visualisasi Hasil Analisis</h3>
+                        <p>Hasil perhitungan disajikan melalui grafik dan peringkat sehingga mahasiswa dapat memahami perbandingan setiap alternatif konsentrasi.</p>
+                    </article>
+                    <article class="card card--feature reveal">
+                        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></svg></div>
+                        <h3>Ekspor Hasil Rekomendasi</h3>
+                        <p>Unduh hasil analisis dalam format Excel atau PDF untuk dokumentasi dan kebutuhan evaluasi akademik.</p>
+                    </article>
+                    <article class="card card--feature reveal">
+                        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3M8 17h6"/></svg></div>
+                        <h3>Manajemen Data Terpusat</h3>
+                        <p>Admin dapat mengelola kriteria, bobot penilaian, dan alternatif konsentrasi untuk memastikan data sistem tetap terstruktur.</p>
+                    </article>
+                    <article class="card card--feature reveal">
+                        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+                        <h3>Transparansi Hasil Keputusan</h3>
+                        <p>Setiap rekomendasi dilengkapi informasi hasil perhitungan untuk membantu mahasiswa dan dosen memahami dasar pengambilan keputusan.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CARA KERJA ============ -->
+        <section class="section" id="cara-kerja">
+            <div class="container">
+                <div class="section__head reveal">
+                    <span class="eyebrow eyebrow--green">Cara Kerja</span>
+                    <h2>Empat Langkah Menuju Rekomendasi</h2>
+                </div>
+
+                <ol class="steps">
+                    <li class="step reveal">
+                        <span class="step__no">1</span>
+                        <h3>Isi Kuesioner</h3>
+                        <p>Jawab 12 pertanyaan tentang minat, teknologi, proyek, dan karier.</p>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step__no">2</span>
+                        <h3>Daftar / Masuk</h3>
+                        <p>Buat akun baru, atau masuk dengan akun yang sudah ada agar hasilnya tersimpan.</p>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step__no">3</span>
+                        <h3>Sistem Menghitung</h3>
+                        <p>Bobot AHP dipakai TOPSIS untuk merangking tiga konsentrasi secara real-time.</p>
+                    </li>
+                    <li class="step reveal">
+                        <span class="step__no">4</span>
+                        <h3>Lihat Hasil di Dashboard</h3>
+                        <p>Terima rekomendasi lengkap dengan grafik, penjelasan, dan berkas unduhan.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ============ KONSENTRASI ============ -->
+        <!-- <section class="section section--tint" id="konsentrasi">
+            <div class="container">
+                <div class="section__head reveal">
+                    <span class="eyebrow eyebrow--green">Pilihan Konsentrasi</span>
+                    <h2>Tiga Bidang Pendalaman Teknik Informatika</h2>
+                    <p>Program Studi Teknik Informatika, Fakultas Teknik, Komputer, dan Design (FTKD).</p>
+                </div>
+
+                <div class="cards cards--3">
+                    <article class="card card--conc reveal">
+                        <span class="tag">AI</span>
+                        <h3>Artificial Intelligence</h3>
+                        <p>Mengembangkan sistem cerdas yang belajar dari data.</p>
+                        <ul class="career">
+                            <li>AI Specialist</li>
+                            <li>Data Scientist</li>
+                        </ul>
+                    </article>
+                    <article class="card card--conc reveal">
+                        <span class="tag">SD</span>
+                        <h3>Software Development</h3>
+                        <p>Merancang dan membangun perangkat lunak serta aplikasi web.</p>
+                        <ul class="career">
+                            <li>Software Engineer / Developer</li>
+                            <li>Web Developer</li>
+                            <li>System Analyst</li>
+                        </ul>
+                    </article>
+                    <article class="card card--conc reveal">
+                        <span class="tag">CN</span>
+                        <h3>Computer Network</h3>
+                        <p>Membangun dan mengelola infrastruktur jaringan komputer.</p>
+                        <ul class="career">
+                            <li>Computer Network Specialist</li>
+                            <li>IT Support / Consultant</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section> -->
+
+        <!-- ============ METODE ============ -->
+        <section class="section" id="kuesioner">
+            <div class="container method">
+                <div class="method__text reveal">
+                    <span class="eyebrow eyebrow--green">Kuesioner</span>
+                    <h2>Jawab 12 Pertanyaan, Dapatkan Rekomendasinya</h2>
+                    <p>Nilai diri Anda pada tiga konsentrasi di empat kriteria: <strong>minat</strong>, <strong>ketertarikan teknologi</strong>, <strong>pengalaman / project</strong>, dan <strong>orientasi karier</strong>.</p>
+                    <p>Jawaban Anda diproses dengan <strong>AHP-TOPSIS</strong> menjadi peringkat konsentrasi yang paling sesuai.</p>
+                    <p class="small">Tidak ada jawaban benar atau salah. Jawab sesuai kondisi Anda sekarang.</p>
+                </div>
+
+                <!-- Kartu kuesioner (dulu halaman quiz.html, sekarang
+                     digabung ke halaman utama). Desain mengikuti contoh:
+                     progress 12 segmen, tombol tutup, QUESTION 01,
+                     pilihan radio, Back / Next. -->
+                <div class="quiz-shell reveal" aria-label="Formulir kuesioner">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                    <div class="quiz-flash" role="alert">
+                        {% for category, message in messages %}
+                        <p class="flash flash--{{ category }}">{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    {% endwith %}
+
+                    <div class="card-shadow card-shadow--back" aria-hidden="true"></div>
+
+                    <div class="quiz-card" id="quizCard">
+                        <!-- PROGRESS -->
+                        <div class="quiz-top">
+                            <div class="progress-track" id="progressTrack" aria-label="Progres kuesioner"></div>
+                            <button class="close-btn" type="button" id="closeQuiz" aria-label="Ulangi dari awal" title="Ulangi dari awal">&times;</button>
+                        </div>
+
+                        <!-- FORM -->
+                        <form id="quizForm" method="POST" action="{{ url_for('submit_questionnaire') }}">
+                            <div class="question-meta">
+                                <span id="questionNumber">QUESTION 01</span>
+                                <span id="criterionName">KRITERIA MINAT</span>
+                            </div>
+
+                            <h2 id="questionText">Memuat pertanyaan...</h2>
+
+                            <p class="question-hint">SELECT ONLY ONE</p>
+
+                            <div class="answer-list" id="answerList"></div>
+
+                            <div class="validation-message" id="validationMessage" role="alert"></div>
+
+                            <input type="hidden" name="answers_json" id="answersJson">
+
+                            <!-- TOMBOL NAVIGASI -->
+                            <div class="quiz-actions">
+                                <button class="back-btn" type="button" id="backBtn">Back</button>
+                                <button class="next-btn" type="button" id="nextBtn">Next <span aria-hidden="true">&rarr;</span></button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <p class="quiz-footnote">
+                        Setelah selesai, kamu akan diarahkan untuk sign up
+                        atau sign in agar hasilnya tersimpan dan tampil di dashboard.
+                        Jawaban digunakan sebagai data penilaian untuk perhitungan
+                        rekomendasi AHP-TOPSIS.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============ MANFAAT ============ -->
+        <section class="section section--tint" id="manfaat">
+            <div class="container">
+                <div class="section__head reveal">
+                    <span class="eyebrow eyebrow--green">Manfaat</span>
+                    <h2>Siapa yang Terbantu?</h2>
+                </div>
+                <div class="cards cards--3">
+                    <article class="card reveal">
+                        <h3>Bagi Mahasiswa</h3>
+                        <p>Gambaran objektif konsentrasi yang paling sesuai, sehingga risiko salah pilih dan turunnya motivasi belajar berkurang.</p>
+                    </article>
+                    <article class="card reveal">
+                        <h3>Bagi Program Studi</h3>
+                        <p>Instrumen pendukung bimbingan akademik; hasil rekomendasi menjadi bahan diskusi awal antara dosen dan mahasiswa.</p>
+                    </article>
+                    <article class="card reveal">
+                        <h3>Bagi Universitas</h3>
+                        <p>Fondasi layanan akademik digital yang dapat dikembangkan untuk pemilihan mata kuliah atau topik skripsi.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CTA ============ -->
+        <section class="cta">
+            <div class="container cta__inner reveal">
+                <div>
+                    <h2>Siap Menemukan Konsentrasi yang Tepat?</h2>
+                    <p>Isi kuesioner dulu, lalu daftar atau masuk. Hasil rekomendasi Anda muncul di dashboard.</p>
+                </div>
+                <a href="#kuesioner" class="btn btn--dark">Mulai Kuesioner</a>
+            </div>
+        </section>
+
+    </main>
+   <script src="{{ url_for('static', filename='quiz-section.js') }}"></script>
+    {% include 'footer.html' %}
+
+    <script src="{{ url_for('static', filename='landing.js') }}"></script>
+</body>
+</html>

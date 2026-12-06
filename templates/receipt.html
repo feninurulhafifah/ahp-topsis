@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HASIL TES — {{ user.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='receipt.css') }}">
+</head>
+<body>
+
+<div class="toolbar">
+    <a href="{{ url_for('admin') if kembali_admin else url_for('dashboard') }}" class="tool-btn">&larr; Kembali</a>
+    <a href="{{ url_for('download_result', assessment_id=assessment.id) }}" class="tool-btn tool-btn--primary">Unduh PDF</a>
+    <button type="button" class="tool-btn" onclick="window.print()">Cetak</button>
+</div>
+
+<main class="receipt-page">
+    <div class="receipt">
+        <div class="deco deco--tl" aria-hidden="true"></div>
+        <div class="deco deco--top1" aria-hidden="true"></div>
+        <div class="deco deco--top2" aria-hidden="true"></div>
+        <div class="deco deco--left" aria-hidden="true"></div>
+        <div class="deco deco--right1" aria-hidden="true"></div>
+        <div class="deco deco--right2" aria-hidden="true"></div>
+        <div class="deco deco--bottom" aria-hidden="true"></div>
+
+        <header class="receipt__head">
+            <div class="receipt__title">
+                <h1>HASIL<br>TES</h1>
+                <svg class="receipt__star" viewBox="0 0 100 100" aria-hidden="true">
+                    <g fill="#0A1A2F">
+                        <rect x="44" y="4" width="12" height="92" rx="6"/>
+                        <rect x="44" y="4" width="12" height="92" rx="6" transform="rotate(45 50 50)"/>
+                        <rect x="44" y="4" width="12" height="92" rx="6" transform="rotate(90 50 50)"/>
+                        <rect x="44" y="4" width="12" height="92" rx="6" transform="rotate(135 50 50)"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="receipt__meta">
+                <p>Universitas Nusa Putra<br>Teknik Informatika</p>
+                <p class="receipt__date">{{ tanggal }}</p>
+            </div>
+        </header>
+
+        <p class="receipt__from"><strong>Telah Diterima Dari :</strong> sokin.com</p>
+
+        <dl class="receipt__fields">
+            <div class="field">
+                <dt>Nama</dt>
+                <dd>{{ user.name }}</dd>
+            </div>
+            <div class="field">
+                <dt>Hasil Konsentrasi</dt>
+                <dd>{{ assessment.recommended_alternative }}</dd>
+            </div>
+        </dl>
+
+        <p class="receipt__section">Hasil Perangkingan:</p>
+
+        <table class="receipt__table">
+            <thead>
+                <tr>
+                    <th class="col-no">No.</th>
+                    <th>Alternatif</th>
+                    <th class="col-hasil">Hasil</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in ranking %}
+                <tr>
+                    <td class="col-no">{{ r.rank }}</td>
+                    <td>{{ r.alternative }}</td>
+                    <td class="col-hasil">Peringkat {{ r.rank }} &mdash; {{ ('%.3f' % r.preference)|replace('.', ',') }}</td>
+                </tr>
+                {% endfor %}
+                <tr class="receipt__total">
+                    <td colspan="2">Hasil Konsentrasi</td>
+                    <td class="col-hasil">{{ assessment.recommended_alternative }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="receipt__note">
+            <strong>Catatan:</strong><br>
+            Hasil tes telah dihitung dengan metode AHP-TOPSIS dan dinyatakan sah.
+        </p>
+    </div>
+</main>
+
+</body>
+</html>

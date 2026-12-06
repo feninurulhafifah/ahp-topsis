@@ -1,0 +1,61 @@
+{# Footer reusable. Pastikan halaman yang meng-include memuat static/footer.css #}
+<footer class="footer">
+    <div class="container footer__grid">
+
+        <div class="footer__brand">
+            <div class="footer__logo">
+                <img src="{{ url_for('static', filename='img/logo-nusaputra.png') }}" alt="Logo Universitas Nusa Putra">
+            </div>
+            <div>
+                <h3>SPK Konsentrasi Keahlian</h3>
+                <p>Sistem Pendukung Keputusan pemilihan konsentrasi keahlian mahasiswa berbasis website
+                   dengan dashboard real-time dan advisor analytics menggunakan AHP-TOPSIS.</p>
+            </div>
+        </div>
+
+        <nav class="footer__col" aria-label="Navigasi footer">
+            <h4>Navigasi</h4>
+            <ul>
+                <li><a href="{{ url_for('index') }}#top">Beranda</a></li>
+                
+                <li><a href="{{ url_for('index') }}#fitur">Fitur</a></li>
+                <li><a href="{{ url_for('index') }}#cara-kerja">Cara Kerja</a></li>
+                <!-- <li><a href="{{ url_for('index') }}#metode">Metode</a></li> -->
+                <li><a href="{{ url_for('login') }}">Masuk</a></li>
+            </ul>
+        </nav>
+
+        <div class="footer__col">
+            <h4>Konsentrasi</h4>
+            <ul>
+                <li>Artificial Intelligence</li>
+                <li>Software Development</li>
+                <li>Computer Network</li>
+            </ul>
+        </div>
+
+        <div class="footer__col">
+            <h4>Institusi</h4>
+            <ul>
+                <li>Program Studi Teknik Informatika</li>
+                <li>Fakultas Teknik, Komputer, dan Design</li>
+                <li>Universitas Nusa Putra</li>
+                <li>Kabupaten Sukabumi, Jawa Barat</li>
+                <li><a href="https://nusaputra.ac.id" target="_blank" rel="noopener">nusaputra.ac.id &#8599;</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer__motto">
+        <div class="container">
+            <span>Amor Deus</span><i></i><span>Amor Parentium</span><i></i><span>Amor Concervis</span>
+        </div>
+    </div>
+
+    <div class="footer__bottom">
+        <div class="container footer__bottom-inner">
+            <p>&copy; 2026 Feni Nurul Hafifah (20230040053). Riset II, Study Completion Program.</p>
+            <p>Universitas Nusa Putra</p>
+        </div>
+    </div>
+</footer>
